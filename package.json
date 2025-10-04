@@ -1,0 +1,31 @@
+{
+  "name": "it-asset-inventory-api",
+  "version": "2.0.0",
+  "description": "REST API for IT Asset Inventory Management System",
+  "main": "api-server.js",
+  "scripts": {
+    "start": "node api-server.js",
+    "dev": "nodemon api-server.js"
+  },
+  "keywords": [
+    "inventory",
+    "api",
+    "rest",
+    "asset-management",
+    "it-assets"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

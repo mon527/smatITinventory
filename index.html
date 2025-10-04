@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Asset Inventory Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <h1>IT Asset Inventory</h1>
+                <p>Management System</p>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" onclick="navigateToPage('dashboard')">Dashboard</button>
+                <button class="nav-btn" onclick="navigateToPage('add-item')">Add Item</button>
+                <button class="nav-btn" onclick="navigateToPage('bulk-upload')">Bulk Upload</button>
+                <button class="nav-btn" onclick="navigateToPage('reports')">Reports</button>
+                <button class="nav-btn" onclick="navigateToPage('ai-insights')">AI Insights</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page active">
+            <!-- Filters -->
+            <div class="filters">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Search by name, serial number, or category...">
+                </div>
+                <div class="filter-group">
+                    <select id="categoryFilter">
+                        <option value="">Asset Type</option>
+                        <option value="Laptop">Laptop</option>
+                        <option value="Desktop">Desktop</option>
+                        <option value="Monitor">Monitor</option>
+                        <option value="Printer">Printer</option>
+                        <option value="Mobile Phone">Mobile Phone</option>
+                        <option value="Network Equipment">Network Equipment</option>
+                        <option value="Satellite Phone">Satellite Phone</option>
+                        <option value="IT Peripherals">IT Peripherals</option>
+                    </select>
+                    <select id="physicalLocationFilter">
+                        <option value="">Location</option>
+                        <option value="Makati">Makati</option>
+                        <option value="Tec-Stop">Tec-Stop</option>
+                        <option value="Cabuyao">Cabuyao</option>
+                        <option value="Canlubang">Canlubang</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="">Status</option>
+                        <option value="Available">Available</option>
+                        <option value="Deployed">Deployed</option>
+                        <option value="In Use">In Use</option>
+                        <option value="In Inventory">In Inventory</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Out of Stock">Out of Stock</option>
+                        <option value="Retired">Retired</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="clearFilters()">Clear</button>
+                </div>
+            </div>
+
+            <!-- Bulk Actions Toolbar -->
+            <div id="bulkActionsBar" class="bulk-actions-bar hidden">
+                <span id="selectedCount">0 items selected</span>
+                <button class="btn btn-danger" onclick="bulkDelete()">
+                    <i class="fas fa-trash"></i> Delete Selected
+                </button>
+                <button class="btn btn-secondary" onclick="clearSelection()">
+                    <i class="fas fa-times"></i> Clear Selection
+                </button>
+            </div>
+
+            <!-- Inventory Table -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="selectAll" onclick="toggleSelectAll()"></th>
+                            <th>Asset Type</th>
+                            <th>Location</th>
+                            <th>Description</th>
+                            <th>Model</th>
+                            <th>Status</th>
+                            <th>Count</th>
+                            <th>Notes</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTableBody">
+                        <tr class="no-data">
+                            <td colspan="9">
+                                <div class="no-data-content">
+                                    <i class="fas fa-inbox"></i>
+                                    <p>No Items Found</p>
+                                    <small>Start by adding your first inventory item.</small>
+                                    <button class="add-first-btn" onclick="navigateToPage('add-item')">Add First Item</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Add Item Page -->
+        <div id="add-item" class="page">
+            <div class="form-container">
+                <h2 style="color: #DC143C; margin-bottom: 30px;">Add New Asset</h2>
+                <form id="addItemForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="itemName">Description *</label>
+                            <input type="text" id="itemName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemBrand">Model *</label>
+                            <input type="text" id="itemBrand" placeholder="e.g., Lenovo ThinkPad X1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemCategory">Asset Type *</label>
+                            <select id="itemCategory" required>
+                                <option value="">Select Asset Type</option>
+                                <option value="Laptop">Laptop</option>
+                                <option value="Desktop">Desktop</option>
+                                <option value="Monitor">Monitor</option>
+                                <option value="Printer">Printer</option>
+                                <option value="Mobile Phone">Mobile Phone</option>
+                                <option value="Network Equipment">Network Equipment</option>
+                                <option value="Satellite Phone">Satellite Phone</option>
+                                <option value="IT Peripherals">IT Peripherals</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="itemAssigned">Assigned To</label>
+                            <input type="text" id="itemAssigned">
+                        </div>
+                        <div class="form-group">
+                            <label for="itemStatus">Status *</label>
+                            <input type="text" id="itemStatus" placeholder="e.g., Available, Deployed, In Use" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemCount">Count *</label>
+                            <input type="number" id="itemCount" min="1" value="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemLocation">Physical Location *</label>
+                            <select id="itemLocation" required>
+                                <option value="">Select Location</option>
+                                <option value="Makati">Makati</option>
+                                <option value="Tec-Stop">Tec-Stop</option>
+                                <option value="Cabuyao">Cabuyao</option>
+                                <option value="Canlubang">Canlubang</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">         
+                        </div>
+                        <div class="form-group">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="itemNotes">Notes</label>
+                        <textarea id="itemNotes" rows="4"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn">Add Item</button>
+                        <button type="reset" class="reset-btn">Reset</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Bulk Upload Page -->
+        <div id="bulk-upload" class="page">
+            <div class="form-container">
+                <h2 style="color: #DC143C; margin-bottom: 20px;">Bulk Upload Assets</h2>
+                
+                <div class="instructions">
+                    <h3>Instructions:</h3>
+                    <ol>
+                        <li>Download the sample CSV template or prepare your own file</li>
+                        <li>Required columns: Asset Type, Location, Description, Model, Status, Count</li>
+                        <li>Upload the file and preview the data</li>
+                        <li>Click "Confirm Import" to add items to inventory</li>
+                    </ol>
+                    <button class="btn btn-primary" onclick="downloadTemplate()">
+                        <i class="fas fa-download"></i> Download Template
+                    </button>
+                </div>
+
+                <div class="upload-area">
+                    <input type="file" id="bulkFileInput" accept=".csv,.xlsx,.xls" onchange="handleBulkUpload(event)">
+                    <label for="bulkFileInput" class="upload-label">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 48px; display: block; margin-bottom: 15px;"></i>
+                        <strong>Click to upload</strong> or drag and drop<br>
+                        <small>CSV or Excel files only</small>
+                    </label>
+                </div>
+
+                <div id="previewSection" class="preview-section hidden">
+                    <h3>Preview Data (<span id="previewCount">0</span> items)</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Asset Type</th>
+                                    <th>Location</th>
+                                    <th>Description</th>
+                                    <th>Model</th>
+                                    <th>Status</th>
+                                    <th>Count</th>
+                                </tr>
+                            </thead>
+                            <tbody id="previewTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="form-actions">
+                        <button class="submit-btn" onclick="confirmBulkImport()">
+                            <i class="fas fa-check"></i> Confirm Import
+                        </button>
+                        <button class="reset-btn" onclick="cancelBulkImport()">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Page -->
+        <div id="reports" class="page">
+            <h2 style="color: #DC143C; margin-bottom: 30px;">Reports & Analytics</h2>
+            
+            <div class="reports-grid">
+                <div class="chart-container">
+                    <h3>Assets by Type</h3>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Assets by Status</h3>
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Assets by Location</h3>
+                <canvas id="departmentChart"></canvas>
+            </div>
+
+            <div style="margin-top: 30px;">
+                <h3 style="color: #DC143C; margin-bottom: 15px;">Export Data</h3>
+                <div class="filter-group">
+                    <button class="btn btn-primary" onclick="exportToCSV()">
+                        <i class="fas fa-file-csv"></i> Export to CSV
+                    </button>
+                    <button class="btn btn-primary" onclick="exportToExcel()">
+                        <i class="fas fa-file-excel"></i> Export to Excel
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportToJSON()">
+                        <i class="fas fa-file-code"></i> Export to JSON
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Insights Page -->
+        <div id="ai-insights" class="page">
+            <h2 style="color: #DC143C; margin-bottom: 30px;">AI-Powered Insights</h2>
+            <div id="insightsContainer" class="insights-container">
+                <div class="insight-card">
+                    <h4><i class="fas fa-chart-line"></i> Asset Distribution Analysis</h4>
+                    <p id="distributionInsight">Loading insights...</p>
+                </div>
+                <div class="insight-card">
+                    <h4><i class="fas fa-exclamation-triangle"></i> Maintenance Alerts</h4>
+                    <p id="maintenanceInsight">Loading insights...</p>
+                </div>
+                <div class="insight-card">
+                    <h4><i class="fas fa-lightbulb"></i> Optimization Recommendations</h4>
+                    <p id="optimizationInsight">Loading insights...</p>
+                </div>
+                <div class="insight-card">
+                    <h4><i class="fas fa-dollar-sign"></i> Cost Analysis</h4>
+                    <p id="costInsight">Loading insights...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Asset</h2>
+                <button class="close-modal" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="editItemForm" onsubmit="handleEditItem(event)">
+                <input type="hidden" id="editItemId">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editItemName">Description *</label>
+                        <input type="text" id="editItemName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editItemBrand">Model *</label>
+                        <input type="text" id="editItemBrand" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editItemCategory">Asset Type *</label>
+                        <select id="editItemCategory" required>
+                            <option value="Laptop">Laptop</option>
+                            <option value="Desktop">Desktop</option>
+                            <option value="Monitor">Monitor</option>
+                            <option value="Printer">Printer</option>
+                            <option value="Mobile Phone">Mobile Phone</option>
+                            <option value="Network Equipment">Network Equipment</option>
+                            <option value="Satellite Phone">Satellite Phone</option>
+                            <option value="IT Peripherals">IT Peripherals</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="editItemAssigned">Assigned To</label>
+                        <input type="text" id="editItemAssigned">
+                    </div>
+                    <div class="form-group">
+                        <label for="editItemStatus">Status *</label>
+                        <input type="text" id="editItemStatus" placeholder="e.g., Available, Deployed, In Use" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editItemCount">Count *</label>
+                        <input type="number" id="editItemCount" min="1" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editItemLocation">Physical Location *</label>
+                        <select id="editItemLocation" required>
+                            <option value="">Select Location</option>
+                            <option value="Makati">Makati</option>
+                            <option value="Tec-Stop">Tec-Stop</option>
+                            <option value="Cabuyao">Cabuyao</option>
+                            <option value="Canlubang">Canlubang</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="editItemNotes">Notes</label>
+                    <textarea id="editItemNotes" rows="4"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Update Item</button>
+                    <button type="button" class="reset-btn" onclick="closeEditModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

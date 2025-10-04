@@ -1,0 +1,42 @@
+Asset Type,Location,Description,Model,Status,Count
+Laptop,22nd Floor,ThinkPad X1 Carbon Gen 11,Lenovo,Deployed,1
+Laptop,23rd Floor,ThinkPad X1 Yoga Gen 8,Lenovo,Deployed,1
+Laptop,24th Floor,ThinkPad T14 Gen 4,Lenovo,In Use,1
+Laptop,25th Floor,ThinkPad P1 Gen 6,Lenovo,In Use,1
+Laptop,Makati,ThinkPad X13 Gen 4,Lenovo,Available,1
+Laptop,Cabuyao,ThinkPad E14 Gen 5,Lenovo,Inventory,1
+Laptop,Canlubang,ThinkPad L15 Gen 4,Lenovo,Maintenance,1
+Laptop,22nd Floor,MacBook Pro 16 M3,Apple,Deployed,1
+Laptop,23rd Floor,MacBook Air 15 M2,Apple,In Use,1
+Laptop,24th Floor,MacBook Pro 14 M3,Apple,Available,1
+Laptop,25th Floor,MacBook Air 13 M2,Apple,Deployed,1
+Laptop,Makati,iMac 24 M3,Apple,In Use,1
+Laptop,Cabuyao,Mac mini M2,Apple,Available,1
+IT Peripherals,22nd Floor,Evolve2 65 USB Headset,Jabra,Deployed,1
+IT Peripherals,23rd Floor,Evolve2 85 Headset,Jabra,In Use,1
+IT Peripherals,24th Floor,Speak 750 Speakerphone,Jabra,Available,1
+IT Peripherals,25th Floor,Evolve 40 Headset,Jabra,Deployed,1
+IT Peripherals,Makati,PanaCast 20 Camera,Jabra,In Use,1
+IT Peripherals,Cabuyao,Engage 50 Headset,Jabra,Inventory,1
+IT Peripherals,22nd Floor,MX Keys Wireless Keyboard,Logitech,Available,1
+IT Peripherals,23rd Floor,MX Master 3S Mouse,Logitech,Deployed,1
+IT Peripherals,24th Floor,C920 HD Pro Webcam,Logitech,In Use,1
+IT Peripherals,25th Floor,Brio 4K Webcam,Logitech,Available,1
+IT Peripherals,Makati,Zone Wireless Headset,Logitech,In Use,1
+IT Peripherals,Canlubang,Spotlight Presentation,Logitech,Inventory,1
+Network Equipment,22nd Floor,Aruba 2530-24G Switch,Aruba,Deployed,1
+Network Equipment,23rd Floor,AP-515 Access Point,Aruba,Deployed,1
+Network Equipment,24th Floor,AP-635 WiFi 6E AP,Aruba,In Use,1
+Network Equipment,25th Floor,CX 6200 Switch,Aruba,In Use,1
+Network Equipment,Makati,AP-505 Access Point,Aruba,Available,1
+Network Equipment,Cabuyao,Aruba 2930F Switch,Aruba,Maintenance,1
+IT Peripherals,22nd Floor,Poly Studio USB Conference,Poly,Deployed,1
+IT Peripherals,23rd Floor,Voyager Focus 2 Headset,Poly,In Use,1
+IT Peripherals,24th Floor,Sync 20 Speakerphone,Poly,Available,1
+IT Peripherals,Makati,Savi 8220 Headset,Poly,In Use,1
+IT Peripherals,Cabuyao,Blackwire 8225 Headset,Poly,Inventory,1
+Monitor,22nd Floor,27 IPS Monitor,Other,Available,1
+Printer,23rd Floor,LaserJet Pro M404,Other,In Use,1
+Mobile Phone,24th Floor,iPhone 15 Pro,Other,Deployed,1
+Satellite Phone,Makati,Iridium 9575 Extreme,Other,Available,1
+Desktop,Canlubang,Custom Workstation,Other,Maintenance,1
